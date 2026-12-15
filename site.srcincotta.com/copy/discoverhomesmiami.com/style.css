@@ -75,3 +75,13 @@ figure.fold{aspect-ratio:auto;height:56px}
 .foot button:last-child{min-width:148px}
 @media(max-width:390px){.grid{column-gap:8px;font-size:13px}.logo{font-size:23px}}
 @media(min-width:760px){#overview{grid-row:2/4}#mortgage{grid-row:4/8}#location{grid-row:3}#contact{grid-row:4}}
+figure{touch-action:pan-y pinch-zoom}
+dialog.full[open]{display:flex;flex-direction:column;gap:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.full #viewer{flex:1;width:100%;min-height:0;margin:0;background:#111}
+.full #viewer img{inset:0}
+#caption{text-align:center;font-size:13px;overflow-wrap:anywhere}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:4px 0;flex:none}
+.thumbs button{padding:0;border:2px solid transparent;width:70px;height:54px;flex:none;overflow:hidden}
+.thumbs img{position:static;object-fit:cover;width:100%;height:100%}
+.thumbs [aria-current=true]{border-color:var(--blue)}
+.full button{color:var(--ink)}

@@ -76,10 +76,20 @@ figure.fold{aspect-ratio:auto;height:56px}
 .foot button:last-child{min-width:148px}
 @media(max-width:390px){.grid{column-gap:8px;font-size:13px}.logo{font-size:23px}}
 @media(min-width:760px){#overview{grid-row:2/4}#mortgage{grid-row:4/8}#location{grid-row:3}#contact{grid-row:4}}
+figure{touch-action:pan-y pinch-zoom}
+dialog.full[open]{display:flex;flex-direction:column;gap:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.full #viewer{flex:1;width:100%;min-height:0;margin:0;background:#111}
+.full #viewer img{inset:0}
+#caption{text-align:center;font-size:13px;overflow-wrap:anywhere}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:4px 0;flex:none}
+.thumbs button{padding:0;border:2px solid transparent;width:70px;height:54px;flex:none;overflow:hidden}
+.thumbs img{position:static;object-fit:cover;width:100%;height:100%}
+.thumbs [aria-current=true]{border-color:var(--blue)}
+.full button{color:var(--ink)}
 </style>
 <body><main></main><dialog></dialog>
 <script>
-const fields={"address": {"value": "1570 Meridian Ave #8", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "city": {"value": "Miami Beach", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "state": {"value": "FL", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "zip": {"value": "33139", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "county": {"value": "Miami-Dade", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "type": {"value": "Condominium", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "beds": {"value": "1 + den", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "baths": {"value": "2 Full", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "area": {"value": 803, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "year": {"value": 1935, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "entry": {"value": 2, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "mls": {"value": "A12035858", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "folio": {"value": "02-32-34-140-0080", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "style": {"value": "Garden apartment • corner unit", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "construction": {"value": "Concrete block", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "interior": {"value": "Walk-in closet, decorative fireplace, den", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "appliances": {"value": "Washer, dryer, dishwasher, refrigerator, microwave, disposal", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "floor": {"value": "Wood", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "parking": {"value": "On street", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "exterior": {"value": "None reported", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "view": {"value": "Garden", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "cool": {"value": "Central air, ceiling fans", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "heat": {"value": "Central", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "lease": {"value": "Leasing allowed, no daily rentals", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "schools": {"value": ["Fienberg/Fisher K-8 Center", "Nautilus Middle School", "Miami Beach Senior High School"], "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": "Confirm boundaries with district"}, "sale": {"value": 525000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-07-15", "notes": null}, "asking": {"value": 550000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-06-12", "notes": null}, "pending": {"value": 550000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-06-18", "notes": null}, "prior": {"value": 410000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2022-02-18", "notes": null}, "taxes": {"value": 6664, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2025", "notes": "Public history via Zillow"}, "tax24": {"value": 6683, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2024", "notes": "Public history via Zillow"}, "tax23": {"value": 6521, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2023", "notes": "Public history via Zillow"}, "hoa": {"value": 799, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "amenities": {"value": "Bike storage, barbecue", "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "security": {"value": "Secured lobby, smoke detector", "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "pets": {"value": "Allowed per listing • confirm limits", "source": "https://www.miamiluxuryhomes.com/property/A12035858/1570-meridian-ave-miami-beach-fl-33139/closed/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "building": {"value": "The Palm Residences South Beach", "source": null, "verifiedOn": null, "status": "owner supplied", "effective": null, "notes": null}, "stories": {"value": 2, "source": null, "verifiedOn": null, "status": "owner supplied", "effective": null, "notes": null}, "coordinates": {"value": null, "source": null, "verifiedOn": null, "status": "unknown", "effective": null, "notes": null}}, photos=[{"caption": "Living area", "alt": "Living area photo unavailable", "src": null, "srcset": null, "source": null}, {"caption": "Kitchen", "alt": "Kitchen photo unavailable", "src": null, "srcset": null, "source": null}, {"caption": "Bedroom", "alt": "Bedroom photo unavailable", "src": null, "srcset": null, "source": null}]
+const fields={"address": {"value": "1570 Meridian Ave #8", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "city": {"value": "Miami Beach", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "state": {"value": "FL", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "zip": {"value": "33139", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "county": {"value": "Miami-Dade", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "type": {"value": "Condominium", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "beds": {"value": "1 + den", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "baths": {"value": "2 Full", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "area": {"value": 803, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "year": {"value": 1935, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "entry": {"value": 2, "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "mls": {"value": "A12035858", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "folio": {"value": "02-32-34-140-0080", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "style": {"value": "Garden apartment • corner unit", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "construction": {"value": "Concrete block", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "interior": {"value": "Walk-in closet, decorative fireplace, den", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "appliances": {"value": "Washer, dryer, dishwasher, refrigerator, microwave, disposal", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "floor": {"value": "Wood", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "parking": {"value": "On street", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "exterior": {"value": "None reported", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "view": {"value": "Garden", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "cool": {"value": "Central air, ceiling fans", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "heat": {"value": "Central", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "lease": {"value": "Leasing allowed, no daily rentals", "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "schools": {"value": ["Fienberg/Fisher K-8 Center", "Nautilus Middle School", "Miami Beach Senior High School"], "source": "https://www.coldwellbankerhomes.com/fl/miami-beach/1570-meridian-ave-8/pid_71950196/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": "Confirm boundaries with district"}, "sale": {"value": 525000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-07-15", "notes": null}, "asking": {"value": 550000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-06-12", "notes": null}, "pending": {"value": 550000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026-06-18", "notes": null}, "prior": {"value": 410000, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2022-02-18", "notes": null}, "taxes": {"value": 6664, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2025", "notes": "Public history via Zillow"}, "tax24": {"value": 6683, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2024", "notes": "Public history via Zillow"}, "tax23": {"value": 6521, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2023", "notes": "Public history via Zillow"}, "hoa": {"value": 799, "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "amenities": {"value": "Bike storage, barbecue", "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "security": {"value": "Secured lobby, smoke detector", "source": "https://www.zillow.com/homedetails/1570-Meridian-Ave-APT-8-Miami-Beach-FL-33139/60794235_zpid/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "pets": {"value": "Allowed per listing • confirm limits", "source": "https://www.miamiluxuryhomes.com/property/A12035858/1570-meridian-ave-miami-beach-fl-33139/closed/", "verifiedOn": "2026-12-15", "status": "historical listing", "effective": "2026", "notes": null}, "building": {"value": "The Palm Residences South Beach", "source": null, "verifiedOn": null, "status": "owner supplied", "effective": null, "notes": null}, "stories": {"value": 2, "source": null, "verifiedOn": null, "status": "owner supplied", "effective": null, "notes": null}, "coordinates": {"value": null, "source": null, "verifiedOn": null, "status": "unknown", "effective": null, "notes": null}, "gallery": {"value": 0, "source": null, "verifiedOn": null, "status": "awaiting authorized photos", "effective": null, "notes": "photos/manifest.json"}}, photos=[]
 function monthly(price,percent,years,rate,taxes,hoa,insurance){
   const loan=price*(100-percent)/100, r=rate/1200, n=years*12
   const pi=r?loan*r/-Math.expm1(-n*Math.log1p(r)):loan/n
@@ -101,6 +111,8 @@ const table=rows=>'<table>'+rows.map(([key,val])=>`<tr><td>${key}</td><td>${val}
 const costFields=[
  ['purchase_price','Purchase price',p.sale],['down_payment','Down Payment (%)',20],['loan_term','Term',30],['interest_rate','Rate (%)',7.38],['tax','Annual property taxes',p.taxes],['hoa','Monthly HOA',p.hoa],['insurance','Annual insurance',0]]
 const mapUrl='https://www.google.com/maps?q='+encodeURIComponent(p.address+' '+city)
+const galleryCount=photos.length
+const galleryLabel=galleryCount?'▣  View All '+galleryCount+(galleryCount===1?' Photo':' Photos'):'▣  0 Photos'
 const actions=`${share()}${fav()}`
 const more=btn('property.description.expand','Read More','','aria-expanded="false"')
 const details=[
@@ -114,9 +126,9 @@ const details=[
 $('main').innerHTML=`
 <header id="home"><div class="row"><small aria-disabled="true">Login / Register　　 🇺🇸 ﹀</small><small>Independent study</small></div><div class="row">${logo}${btn('property.menu','<span style="font-size:23px">☰</span> MENU')}</div></header>
 <nav hidden><a class="btn icon" href="#home" data-id="property.top" aria-label="Back to top">︽</a><div><b>${p.address}</b><br>${city}</div><div style="display:flex;gap:6px">${actions}</div></nav>
-<figure data-id="property.gallery"><div id="slide"></div>${btn('property.gallery.fullscreen','','cover','aria-label="Open gallery"')}
+<figure data-id="property.gallery"><div id="slide"></div>${btn('property.gallery.fullscreen','','cover','aria-label="Open gallery"'+(galleryCount?'':' disabled'))}
 <div class="tools">${btn('property.gallery.collapse','︽','icon','aria-label="Collapse gallery"')}${actions}</div>
-<div class="foot">${btn('property.virtual','◉  Virtual Tour','blue','disabled')}${btn('property.gallery.open','▣  View All '+photos.length+' Photo Slots')}</div></figure>
+<div class="foot">${btn('property.virtual','◉  Virtual Tour','blue','disabled')}${btn('property.gallery.open',galleryLabel,'',galleryCount?'':'disabled')}</div></figure>
 <article id="overview"><div class="notice">Independent study • Sold ${fields.sale.effective}<div class="sub">Contact and tours unavailable</div></div>
 <mark>Sold</mark><h1>${money(p.sale)}</h1><div class="address">${p.address}</div><div class="sub">${city}</div>
 <div class="grid">${['Property Type','Beds','Baths','Sq. Ft.','Year Built','County'].map((name,i)=>`<div>${svg(i)}<b>${p[['type','beds','baths','area','year','county'][i]]}<small>${name}</small></b></div>`).join('')}</div>
@@ -149,15 +161,56 @@ try{saved=localStorage.getItem(p.folio)==='yes'}catch{}
 const dialog=$('dialog')
 function refresh(){
  document.querySelectorAll('[data-id="property.favorite"]').forEach(el=>el.setAttribute('aria-pressed',saved))
+ if(!galleryCount){
+  $('#slide').innerHTML='<div class="empty">'+svg(6)+'<small>Photography pending</small></div>'
+  return
+ }
  const photo=photos[index]
- const html=photo.src?`<img loading="lazy" src="${photo.src}" srcset="${photo.srcset||''}" alt="${photo.alt}">`:`<div class="empty">${svg(6)}${photo.caption} • ${index+1} / ${photos.length}<small>Photo unavailable</small></div>`
- $('#slide').innerHTML=html
+ for(const selector of ['#slide','#viewer']){
+  const host=$(selector)
+  if(!host||host.dataset.index===String(index))continue
+  const image=new Image()
+  image.alt=photo.alt
+  image.loading=index===0?'eager':'lazy'
+  if(!index)image.fetchPriority='high'
+  image.sizes=selector==='#slide'?'(min-width:760px) 545px, 100vw':'100vw'
+  image.srcset=photo.srcset
+  image.src=photo.src
+  image.onerror=()=>{if(host.contains(image))host.textContent='Image could not load'}
+  host.replaceChildren(image)
+  host.dataset.index=index
+ }
  if($('#viewer')){
- $('#viewer').innerHTML=html
- $('#caption').textContent=[index+1+' / '+photos.length,photo.caption,photo.source].filter(Boolean).join(' • ')
+  $('#caption').textContent=[(index+1)+' / '+galleryCount,photo.caption,photo.attribution].filter(Boolean).join(' • ')
+  document.querySelectorAll('.thumbs button').forEach((el,i)=>{
+   el.setAttribute('aria-current',i===index)
+   if(i===index)el.scrollIntoView({block:'nearest',inline:'nearest'})
+  })
  }
 }
-function move(n){index=(index+n+photos.length)%photos.length;refresh()}
+function move(n){
+ if(!galleryCount)return
+ index=(index+n+galleryCount)%galleryCount
+ refresh()
+}
+function thumbnails(){
+ const strip=document.createElement('div')
+ strip.className='thumbs'
+ photos.forEach((photo,i)=>{
+  const button=document.createElement('button')
+  button.dataset.id='property.gallery.thumbnail'
+  button.dataset.index=i
+  button.setAttribute('aria-label','Show photograph '+(i+1))
+  const image=new Image()
+  image.loading='lazy'
+  image.alt=''
+  image.src=photo.thumbnail
+  button.append(image)
+  strip.append(button)
+ })
+ dialog.append(strip)
+ refresh()
+}
 function show(content,full=false){
  dialog.className=full?'full':''
  dialog.innerHTML='<div class="row"><b>'+p.address+'</b>'+btn('property.close','Close ×')+'</div>'+content
@@ -178,7 +231,10 @@ document.addEventListener('click',async e=>{
  el.textContent=$('figure').classList.toggle('fold')?'︾':'︽'
  el.setAttribute('aria-label',el.textContent==='︾'?'Expand gallery':'Collapse gallery');break
  case 'property.gallery.fullscreen':case 'property.gallery.open':
- show(`<figure id="viewer"></figure><div class="row">${btn('property.gallery.prev','‹','','aria-label="Previous photo"')}<span id="caption" aria-live="polite"></span>${btn('property.gallery.next','›','','aria-label="Next photo"')}</div>`,true);break
+ if(!galleryCount)return
+ show(`<figure id="viewer"></figure><div class="row">${btn('property.gallery.prev','‹','','aria-label="Previous photo"')}<span id="caption" aria-live="polite"></span>${btn('property.gallery.next','›','','aria-label="Next photo"')}</div>`,true)
+ thumbnails();break
+ case 'property.gallery.thumbnail':move(Number(el.dataset.index)-index);break
  case 'property.gallery.next':move(1);break
  case 'property.gallery.prev':move(-1);break
  case 'property.description.expand':
@@ -195,13 +251,26 @@ document.addEventListener('click',async e=>{
  try{await navigator.clipboard.writeText($('dialog input').value);el.textContent='Copied'}catch{el.textContent='Copy selected text'}break
  }
 })
-dialog.onkeydown=e=>{if(dialog.className==='full'&&e.key.startsWith('Arrow'))move(e.key==='ArrowLeft'?-1:1)}
+dialog.addEventListener('close',()=>{if(!dialog.open)dialog.replaceChildren()})
+dialog.onkeydown=e=>{
+ if(dialog.className!=='full')return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  move(e.key==='ArrowLeft'?-1:1)
+ }
+ if(e.key==='Escape')dialog.close()
+}
 let start
-document.addEventListener('touchstart',e=>{start=e.target.closest('figure')?e.touches[0]:null},{passive:true})
+document.addEventListener('touchstart',e=>{
+ start=e.touches.length===1&&e.target.closest('figure')?e.touches[0]:null
+},{passive:true})
+document.addEventListener('touchcancel',()=>{start=null})
 document.addEventListener('touchend',e=>{
- if(!start)return
- const end=e.changedTouches[0],dx=start.clientX-end.clientX
- if(Math.abs(dx)>Math.max(45,Math.abs(start.clientY-end.clientY)))move(Math.sign(dx))
+ const first=start
+ start=null
+ if(!first||e.touches.length||window.visualViewport?.scale>1)return
+ const end=e.changedTouches[0],dx=first.clientX-end.clientX
+ if(Math.abs(dx)>Math.max(45,Math.abs(first.clientY-end.clientY)))move(Math.sign(dx))
 },{passive:true})
 function sticky(){$('nav').hidden=$('.notice').getBoundingClientRect().bottom>0}
 addEventListener('scroll',sticky,{passive:true})

@@ -12,6 +12,8 @@ const table=rows=>'<table>'+rows.map(([key,val])=>`<tr><td>${key}</td><td>${val}
 const costFields=[
  ['purchase_price','Purchase price',p.sale],['down_payment','Down Payment (%)',20],['loan_term','Term',30],['interest_rate','Rate (%)',7.38],['tax','Annual property taxes',p.taxes],['hoa','Monthly HOA',p.hoa],['insurance','Annual insurance',0]]
 const mapUrl='https://www.google.com/maps?q='+encodeURIComponent(p.address+' '+city)
+const galleryCount=photos.length
+const galleryLabel=galleryCount?'▣  View All '+galleryCount+(galleryCount===1?' Photo':' Photos'):'▣  0 Photos'
 const actions=`${share()}${fav()}`
 const more=btn('property.description.expand','Read More','','aria-expanded="false"')
 const details=[
@@ -25,9 +27,9 @@ const details=[
 $('main').innerHTML=`
 <header id="home"><div class="row"><small aria-disabled="true">Login / Register　　 🇺🇸 ﹀</small><small>Independent study</small></div><div class="row">${logo}${btn('property.menu','<span style="font-size:23px">☰</span> MENU')}</div></header>
 <nav hidden><a class="btn icon" href="#home" data-id="property.top" aria-label="Back to top">︽</a><div><b>${p.address}</b><br>${city}</div><div style="display:flex;gap:6px">${actions}</div></nav>
-<figure data-id="property.gallery"><div id="slide"></div>${btn('property.gallery.fullscreen','','cover','aria-label="Open gallery"')}
+<figure data-id="property.gallery"><div id="slide"></div>${btn('property.gallery.fullscreen','','cover','aria-label="Open gallery"'+(galleryCount?'':' disabled'))}
 <div class="tools">${btn('property.gallery.collapse','︽','icon','aria-label="Collapse gallery"')}${actions}</div>
-<div class="foot">${btn('property.virtual','◉  Virtual Tour','blue','disabled')}${btn('property.gallery.open','▣  View All '+photos.length+' Photo Slots')}</div></figure>
+<div class="foot">${btn('property.virtual','◉  Virtual Tour','blue','disabled')}${btn('property.gallery.open',galleryLabel,'',galleryCount?'':'disabled')}</div></figure>
 <article id="overview"><div class="notice">Independent study • Sold ${fields.sale.effective}<div class="sub">Contact and tours unavailable</div></div>
 <mark>Sold</mark><h1>${money(p.sale)}</h1><div class="address">${p.address}</div><div class="sub">${city}</div>
 <div class="grid">${['Property Type','Beds','Baths','Sq. Ft.','Year Built','County'].map((name,i)=>`<div>${svg(i)}<b>${p[['type','beds','baths','area','year','county'][i]]}<small>${name}</small></b></div>`).join('')}</div>

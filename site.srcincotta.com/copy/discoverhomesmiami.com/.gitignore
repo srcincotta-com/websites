@@ -1,0 +1,7 @@
+photos/incoming/*
+photos/originals/*
+photos/.stage*/
+__pycache__/
+worker.mjs
+evidence/
+iphone-15-pro-crh/

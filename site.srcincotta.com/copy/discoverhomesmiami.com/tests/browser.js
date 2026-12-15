@@ -3,12 +3,14 @@ function check(ok,name){checks.push((ok?'PASS ':'FAIL ')+name)}
 function click(id){document.querySelector('[data-id="'+id+'"]').click()}
 check(document.documentElement.scrollWidth<=innerWidth,'viewport')
 check($('aside').getBoundingClientRect().bottom===innerHeight,'sticky actions')
+if(galleryCount>1){
 click('property.gallery.open')
 click('property.gallery.next')
 check(dialog.open&&index===1,'gallery next')
 click('property.gallery.prev')
 check(index===0,'previous')
 click('property.close')
+}else if(!galleryCount)check($('[data-id="property.gallery.open"]').disabled,'empty gallery')
 const before=saved
 click('property.favorite')
 check(before!==saved,'favorite')
