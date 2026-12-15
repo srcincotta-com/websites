@@ -1,0 +1,62 @@
+let index=0,saved=false
+try{saved=localStorage.getItem(p.folio)==='yes'}catch{}
+const dialog=$('dialog')
+function refresh(){
+ document.querySelectorAll('[data-id="property.favorite"]').forEach(el=>el.setAttribute('aria-pressed',saved))
+ const photo=photos[index]
+ const html=photo.src?`<img loading="lazy" src="${photo.src}" srcset="${photo.srcset||''}" alt="${photo.alt}">`:`<div class="empty">${svg(6)}${photo.caption} • ${index+1} / ${photos.length}<small>Photo unavailable</small></div>`
+ $('#slide').innerHTML=html
+ if($('#viewer')){
+ $('#viewer').innerHTML=html
+ $('#caption').textContent=[index+1+' / '+photos.length,photo.caption,photo.source].filter(Boolean).join(' • ')
+ }
+}
+function move(n){index=(index+n+photos.length)%photos.length;refresh()}
+function show(content,full=false){
+ dialog.className=full?'full':''
+ dialog.innerHTML='<div class="row"><b>'+p.address+'</b>'+btn('property.close','Close ×')+'</div>'+content
+ dialog.showModal()
+ refresh()
+}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-id]')
+ if(e.target.closest('dialog a'))dialog.close()
+ switch(el?.dataset.id){
+ case 'property.close':dialog.close();break
+ case 'property.favorite':
+ saved=!saved;refresh()
+ try{localStorage.setItem(p.folio,saved?'yes':'no')}catch{}
+ break
+ case 'property.menu':show(['home','overview','location','details','mortgage','schools','contact'].map(id=>`<a data-id="nav.${id}" href="#${id}">${id[0].toUpperCase()+id.slice(1)}</a>`).join(''));break
+ case 'property.gallery.collapse':
+ el.textContent=$('figure').classList.toggle('fold')?'︾':'︽'
+ el.setAttribute('aria-label',el.textContent==='︾'?'Expand gallery':'Collapse gallery');break
+ case 'property.gallery.fullscreen':case 'property.gallery.open':
+ show(`<figure id="viewer"></figure><div class="row">${btn('property.gallery.prev','‹','','aria-label="Previous photo"')}<span id="caption" aria-live="polite"></span>${btn('property.gallery.next','›','','aria-label="Next photo"')}</div>`,true);break
+ case 'property.gallery.next':move(1);break
+ case 'property.gallery.prev':move(-1);break
+ case 'property.description.expand':
+ $('#extra').hidden=!$('#extra').hidden
+ el.textContent=$('#extra').hidden?'Read More':'Read Less'
+ el.setAttribute('aria-expanded',!$('#extra').hidden);break
+ case 'property.map':$('.map').outerHTML=`<iframe title="Property location" src="${mapUrl}&output=embed"></iframe><a data-id="property.map.external" href="${mapUrl}">Open map separately</a>`;break
+ case 'property.share':{
+ const url=location.protocol==='file:'?'https://site.srcincotta.com/copy/discoverhomesmiami.com':location.href
+ if(navigator.share)try{await navigator.share({title:p.address,url});return}catch(err){if(err.name==='AbortError')return}
+ show('<label>Share link<input readonly></label>'+btn('property.copy','Copy link'))
+ $('dialog input').value=url;break}
+ case 'property.copy':$('dialog input').select()
+ try{await navigator.clipboard.writeText($('dialog input').value);el.textContent='Copied'}catch{el.textContent='Copy selected text'}break
+ }
+})
+dialog.onkeydown=e=>{if(dialog.className==='full'&&e.key.startsWith('Arrow'))move(e.key==='ArrowLeft'?-1:1)}
+let start
+document.addEventListener('touchstart',e=>{start=e.target.closest('figure')?e.touches[0]:null},{passive:true})
+document.addEventListener('touchend',e=>{
+ if(!start)return
+ const end=e.changedTouches[0],dx=start.clientX-end.clientX
+ if(Math.abs(dx)>Math.max(45,Math.abs(start.clientY-end.clientY)))move(Math.sign(dx))
+},{passive:true})
+function sticky(){$('nav').hidden=$('.notice').getBoundingClientRect().bottom>0}
+addEventListener('scroll',sticky,{passive:true})
+sticky();refresh()
