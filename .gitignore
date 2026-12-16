@@ -1,2 +1,5 @@
 # Private local registry, including exports and backup files
 /admin.srcincotta.com/directory/
+
+# Private downloads belong outside the website source history
+/media.srcincotta.com/img/1570-meridian/
